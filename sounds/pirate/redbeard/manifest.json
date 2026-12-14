@@ -1,0 +1,210 @@
+{
+  "voiceId": "PPyzoR4zyXVUwpk0Mer0",
+  "voiceName": "Captain Redbeard",
+  "model": "eleven_v4_turbo",
+  "speed": 0.85,
+  "generatedAt": "2026-12-14T16:18:00.276Z",
+  "categories": {
+    "exclamations": [
+      {
+        "slug": "arrrr",
+        "phrase": "Arrrr!",
+        "file": "exclamations/arrrr.mp3"
+      },
+      {
+        "slug": "arrr_matey",
+        "phrase": "Arrr, matey!",
+        "file": "exclamations/arrr_matey.mp3"
+      },
+      {
+        "slug": "yarrr",
+        "phrase": "Yarrr!",
+        "file": "exclamations/yarrr.mp3"
+      },
+      {
+        "slug": "ahoy",
+        "phrase": "Ahoy!",
+        "file": "exclamations/ahoy.mp3"
+      },
+      {
+        "slug": "ahoy_there",
+        "phrase": "Ahoy there!",
+        "file": "exclamations/ahoy_there.mp3"
+      },
+      {
+        "slug": "ahoy_mateys",
+        "phrase": "Ahoy, mateys!",
+        "file": "exclamations/ahoy_mateys.mp3"
+      },
+      {
+        "slug": "shiver_me_timbers",
+        "phrase": "Shiver me timbers!",
+        "file": "exclamations/shiver_me_timbers.mp3"
+      },
+      {
+        "slug": "blimey",
+        "phrase": "Blimey!",
+        "file": "exclamations/blimey.mp3"
+      },
+      {
+        "slug": "blimey_look_at_that",
+        "phrase": "Blimey, look at that!",
+        "file": "exclamations/blimey_look_at_that.mp3"
+      },
+      {
+        "slug": "yo_ho_ho",
+        "phrase": "Yo ho ho!",
+        "file": "exclamations/yo_ho_ho.mp3"
+      },
+      {
+        "slug": "aye_aye",
+        "phrase": "Aye, aye!",
+        "file": "exclamations/aye_aye.mp3"
+      },
+      {
+        "slug": "aye_aye_captain",
+        "phrase": "Aye, aye, Captain!",
+        "file": "exclamations/aye_aye_captain.mp3"
+      },
+      {
+        "slug": "well_blow_me_down",
+        "phrase": "Well, blow me down!",
+        "file": "exclamations/well_blow_me_down.mp3"
+      },
+      {
+        "slug": "by_blackbeards_beard",
+        "phrase": "By Blackbeard's beard!",
+        "file": "exclamations/by_blackbeards_beard.mp3"
+      },
+      {
+        "slug": "batten_down_the_hatches",
+        "phrase": "Batten down the hatches!",
+        "file": "exclamations/batten_down_the_hatches.mp3"
+      }
+    ],
+    "treasure": [
+      {
+        "slug": "there_she_blows",
+        "phrase": "There she blows!",
+        "file": "treasure/there_she_blows.mp3"
+      },
+      {
+        "slug": "thar_she_blows",
+        "phrase": "Thar she blows!",
+        "file": "treasure/thar_she_blows.mp3"
+      },
+      {
+        "slug": "x_marks_the_spot",
+        "phrase": "X marks the spot!",
+        "file": "treasure/x_marks_the_spot.mp3"
+      },
+      {
+        "slug": "treasure_ahoy",
+        "phrase": "Treasure ahoy!",
+        "file": "treasure/treasure_ahoy.mp3"
+      },
+      {
+        "slug": "land_ho",
+        "phrase": "Land ho!",
+        "file": "treasure/land_ho.mp3"
+      },
+      {
+        "slug": "loot_ahoy",
+        "phrase": "Loot ahoy!",
+        "file": "treasure/loot_ahoy.mp3"
+      },
+      {
+        "slug": "gold_ahoy",
+        "phrase": "Gold ahoy!",
+        "file": "treasure/gold_ahoy.mp3"
+      },
+      {
+        "slug": "feast_yer_eyes",
+        "phrase": "Feast yer eyes on that!",
+        "file": "treasure/feast_yer_eyes.mp3"
+      },
+      {
+        "slug": "strike_the_gold",
+        "phrase": "Strike the gold!",
+        "file": "treasure/strike_the_gold.mp3"
+      },
+      {
+        "slug": "proper_treasure",
+        "phrase": "Now that's proper treasure!",
+        "file": "treasure/proper_treasure.mp3"
+      },
+      {
+        "slug": "fill_the_chest",
+        "phrase": "Fill the treasure chest!",
+        "file": "treasure/fill_the_chest.mp3"
+      },
+      {
+        "slug": "shiny_loot_matey",
+        "phrase": "Shiny loot, matey!",
+        "file": "treasure/shiny_loot_matey.mp3"
+      }
+    ],
+    "misses": [
+      {
+        "slug": "walk_the_plank",
+        "phrase": "Walk the plank!",
+        "file": "misses/walk_the_plank.mp3"
+      },
+      {
+        "slug": "davy_jones_locker",
+        "phrase": "Davy Jones' locker!",
+        "file": "misses/davy_jones_locker.mp3"
+      },
+      {
+        "slug": "barnacles",
+        "phrase": "Barnacles!",
+        "file": "misses/barnacles.mp3"
+      },
+      {
+        "slug": "blistering_barnacles",
+        "phrase": "Blistering barnacles!",
+        "file": "misses/blistering_barnacles.mp3"
+      },
+      {
+        "slug": "scallywag",
+        "phrase": "Scallywag!",
+        "file": "misses/scallywag.mp3"
+      },
+      {
+        "slug": "sneaky_barnacle",
+        "phrase": "Ye sneaky barnacle!",
+        "file": "misses/sneaky_barnacle.mp3"
+      },
+      {
+        "slug": "nothing_but_saltwater",
+        "phrase": "Nothing but saltwater!",
+        "file": "misses/nothing_but_saltwater.mp3"
+      },
+      {
+        "slug": "dead_in_the_water",
+        "phrase": "Dead in the water!",
+        "file": "misses/dead_in_the_water.mp3"
+      },
+      {
+        "slug": "swab_the_deck",
+        "phrase": "Swab the deck!",
+        "file": "misses/swab_the_deck.mp3"
+      },
+      {
+        "slug": "no_gold_here",
+        "phrase": "No gold here, try again!",
+        "file": "misses/no_gold_here.mp3"
+      },
+      {
+        "slug": "curses_empty_sea",
+        "phrase": "Curses! Empty sea!",
+        "file": "misses/curses_empty_sea.mp3"
+      },
+      {
+        "slug": "aaargh_so_close",
+        "phrase": "Aaargh, so close!",
+        "file": "misses/aaargh_so_close.mp3"
+      }
+    ]
+  }
+}
