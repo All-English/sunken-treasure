@@ -177,6 +177,32 @@ const winSounds = [
   new Audio("sounds/win/There's Something-You-Dont-See-Every-Day.mp3"),
   new Audio("sounds/win/well-blow-me-down.mp3"),
 ]
+const pirateChestSounds = [
+  new Audio("sounds/pirate/chest/chest-ahoy.mp3"),
+  new Audio("sounds/pirate/chest/chest-jackpot.mp3"),
+  new Audio("sounds/pirate/chest/chest-shiver.mp3"),
+  new Audio("sounds/pirate/chest/chest-blimey.mp3"),
+  new Audio("sounds/pirate/chest/chest-all-hands.mp3"),
+  new Audio("sounds/pirate/chest/chest-fifty-gold.mp3"),
+]
+const pirateGoldSounds = [
+  new Audio("sounds/pirate/gold/gold-sweet.mp3"),
+  new Audio("sounds/pirate/gold/gold-clink.mp3"),
+  new Audio("sounds/pirate/gold/gold-matey.mp3"),
+  new Audio("sounds/pirate/gold/gold-sunken.mp3"),
+  new Audio("sounds/pirate/gold/gold-thirty.mp3"),
+]
+const pirateGemSounds = [
+  new Audio("sounds/pirate/gem/gem-sparkling.mp3"),
+  new Audio("sounds/pirate/gem/gem-shiny.mp3"),
+  new Audio("sounds/pirate/gem/gem-good-eye.mp3"),
+  new Audio("sounds/pirate/gem/gem-ten-points.mp3"),
+  new Audio("sounds/pirate/gem/gem-deep.mp3"),
+]
+const chestWinSounds = [...pirateChestSounds, ...winSounds]
+const goldWinSounds = [...pirateGoldSounds, ...winSounds]
+const gemWinSounds = [...pirateGemSounds, ...winSounds]
+
 const wrongSounds = [
   new Audio("sounds/wrong/arrgh.mp3"),
   new Audio("sounds/wrong/arrgh2.mp3"),
@@ -188,9 +214,26 @@ const wrongSounds = [
   new Audio("sounds/wrong/walk-the-plank2.mp3"),
   new Audio("sounds/wrong/yo-ho-ho.mp3"),
   new Audio("sounds/wrong/yo-ho-ho2.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-seaweed.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-bubbles.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-splish.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-keep-searching.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-another-spot.mp3"),
+  new Audio("sounds/pirate/wrong/wrong-crab.mp3"),
 ]
-let winSoundsQueue = shuffleArray([...winSounds])
-let wrongSoundsQueue = shuffleArray([...wrongSounds])
+
+const sfxSounds = {
+  gem: new Audio("sounds/sfx/gem-sparkle.mp3"),
+  goldBag: new Audio("sounds/sfx/coin-bag-clink.mp3"),
+  chest: new Audio("sounds/sfx/chest-jackpot.mp3"),
+  levelUp: new Audio("sounds/sfx/level-up.mp3"),
+  splash: new Audio("sounds/sfx/underwater-splash.mp3"),
+  emptyBubble: new Audio("sounds/sfx/empty-bubble.mp3"),
+  gameOver: new Audio("sounds/sfx/game-over-fanfare.mp3"),
+}
+
+const soundPoolQueues = new Map()
+const soundPoolLastPlayed = new Map()
 
 let roundStartStats = null
 
@@ -644,7 +687,14 @@ function showLevelUpNotification(player, newLevel) {
   const gameContainer = document.querySelector(".game-container")
   gameContainer.appendChild(notification)
 
-  // Play a sound effect?
+  playSfxSound(sfxSounds.levelUp, 0.75)
+  if (!window.isSoundsMuted) {
+    setTimeout(() => {
+      if (!window.isSoundsMuted) {
+        window.SharedClassSync?.playFeedbackAudio?.("praise", { enabled: true })
+      }
+    }, 700)
+  }
 
   // Automatically remove notification after a few seconds
   setTimeout(() => {
@@ -1037,6 +1087,18 @@ function playSoundSafely(sound) {
   }
 }
 
+function playSfxSound(sound, volume = 0.7) {
+  if (sound instanceof HTMLAudioElement && !window.isSoundsMuted) {
+    try {
+      sound.currentTime = 0
+      sound.volume = volume
+    } catch (e) {}
+    sound.play().catch((error) => {
+      console.error("SFX play error:", error)
+    })
+  }
+}
+
 function updatePlayerDetails() {
   players.forEach((playerName, index) => {
     if (!playerDetails[playerName]) {
@@ -1115,6 +1177,10 @@ function stopAllTurnVoices() {
       playingTurnAudio.currentTime = 0
     } catch (e) {}
     playingTurnAudio = null
+  }
+  if (typeof window !== "undefined") {
+    window.SharedClassSync?.stopWinnerAudio?.()
+    window.SharedClassSync?.stopFeedbackAudio?.()
   }
 }
 
@@ -1403,13 +1469,14 @@ function resetAndAnnounceFirstPlayerTurn() {
 
 // Play a sound from a queued list
 function playNextSoundInQueue(soundsArray) {
-  if (soundsArray === winSounds) {
-    const sound = getNextSound(winSounds, winSoundsQueue)
-    playSoundSafely(sound)
-  } else if (soundsArray === wrongSounds) {
-    const sound = getNextSound(wrongSounds, wrongSoundsQueue)
-    playSoundSafely(sound)
+  if (!Array.isArray(soundsArray) || soundsArray.length === 0) return
+  let queueArray = soundPoolQueues.get(soundsArray)
+  if (!queueArray) {
+    queueArray = shuffleArray([...soundsArray])
+    soundPoolQueues.set(soundsArray, queueArray)
   }
+  const sound = getNextSound(soundsArray, queueArray)
+  playSoundSafely(sound)
 }
 
 // Get next sound from queue, reshuffle if empty & don't repeat last sound
@@ -1419,7 +1486,7 @@ function getNextSound(soundsArray, queueArray) {
     queueArray.push(...shuffleArray(soundsArray))
 
     // Get last played sound for this type
-    const lastSound = soundsArray === winSounds ? lastWinSound : lastWrongSound
+    const lastSound = soundPoolLastPlayed.get(soundsArray) || null
 
     // The next sound to be played is at the END of the array (because we use pop)
     const nextIndex = queueArray.length - 1
@@ -1437,11 +1504,7 @@ function getNextSound(soundsArray, queueArray) {
   const nextSound = queueArray.pop()
 
   // Update last played sound
-  if (soundsArray === winSounds) {
-    lastWinSound = nextSound
-  } else {
-    lastWrongSound = nextSound
-  }
+  soundPoolLastPlayed.set(soundsArray, nextSound)
 
   return nextSound
 }
@@ -2490,6 +2553,7 @@ function handleWordClick(wordCard, currentCell) {
   }
 
   createBubbles(8)
+  playSfxSound(sfxSounds.splash, 0.45)
 
   wordCard.classList.add("clicked")
 
@@ -2514,9 +2578,19 @@ function handleWordClick(wordCard, currentCell) {
       "points!"
     )
 
-    // Play sound effect after a delay
+    const tierSfx = sfxSounds[treasureType] || sfxSounds.gem
+    playSfxSound(tierSfx, 0.75)
+
+    const tierCalloutPool =
+      treasureType === "chest"
+        ? chestWinSounds
+        : treasureType === "goldBag"
+        ? goldWinSounds
+        : gemWinSounds
+
+    // Play pirate voice callout after treasure SFX
     setTimeout(() => {
-      playNextSoundInQueue(winSounds)
+      playNextSoundInQueue(tierCalloutPool)
     }, 700)
 
     // Reveal treasure
@@ -2580,6 +2654,9 @@ function handleWordClick(wordCard, currentCell) {
     }, 300)
   } else {
     // Wrong guess made
+    setTimeout(() => {
+      playSfxSound(sfxSounds.emptyBubble, 0.5)
+    }, 250)
 
     // Hide the word card after a delay
     setTimeout(() => {
@@ -2627,7 +2704,7 @@ function endGame() {
     }, [])
   }
 
-  // ToDo: Play a finished sound effect
+  playSfxSound(sfxSounds.gameOver, 0.8)
 
   // Update all players' stats
   updatePlayerStats(winner)
@@ -2654,6 +2731,9 @@ function endGame() {
   // Show completion modal
   setTimeout(() => {
     showCompletionModal(winner)
+    if (Array.isArray(winner) && winner.length > 0 && !window.isSoundsMuted) {
+      window.SharedClassSync?.playWinnerAnnouncement?.(winner, { enabled: true })
+    }
   }, 2000)
 }
 
