@@ -1765,6 +1765,14 @@
     const args = { syncCode: cleanCode };
     if (cleanPin) args.pin = cleanPin;
 
+    const authRes = await convexMutation('sync:verifyWorkspaceAuth', args);
+    if (!authRes) {
+      return { ok: false, errorCode: 'NETWORK_ERROR', message: 'Could not reach Cloud Sync server.' };
+    }
+    if (!authRes.ok) {
+      return authRes;
+    }
+
     const res = await convexQuery('sync:getWorkspaceSnapshot', args);
     if (!res) {
       return { ok: false, errorCode: 'NETWORK_ERROR', message: 'Could not reach Cloud Sync server.' };
